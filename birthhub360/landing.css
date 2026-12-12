@@ -142,6 +142,13 @@ html { scrollbar-color: var(--lp-rule-strong) transparent; }
 .lp-header__cta { display: none; white-space: nowrap; }
 @media (min-width: 1400px) { .lp-nav { display: block; } }
 @media (min-width: 720px) { .lp-header__cta { display: inline-flex; } }
+/* Abaixo de 400px a marca cede espaço aos botões (44px) em vez de empurrá-los para fora. */
+@media (max-width: 399px) {
+  .lp-header__bar { gap: var(--lp-s3); }
+  .lp-brand { flex: 0 1 auto; min-width: 0; gap: var(--lp-s2); }
+  .lp-brand__name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .lp-header__actions { flex: none; }
+}
 
 /* Tema: ícone certo para o estado. */
 .lp-theme .i-moon { display: block; } .lp-theme .i-sun { display: none; }
@@ -168,6 +175,10 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 .lp-hero .lp-lede strong { color: var(--color-text-primary); font-weight: 600; }
 .lp-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-s4) var(--lp-s6); margin-top: var(--lp-s6); }
 .lp-hero .n1-note { margin-top: var(--lp-s5); }
+/* Reflow (WCAG 1.4.10/1.4.12): a etiqueta desce para a linha de baixo em vez de vazar a 320px ou com espaçamento de texto ampliado. */
+.lp-hero .n1-row { flex-wrap: wrap; row-gap: var(--lp-s1); }
+.lp-hero .n1-word, .lp-hero .n1-tag { max-width: 100%; }
+.lp-hero .n1-tag { white-space: normal; }
 
 /* Órbita: marca estática; só gira durante o replay. */
 .lp-hero .n1-orbit .o-spin { animation: none; }
