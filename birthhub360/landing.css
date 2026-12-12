@@ -268,7 +268,7 @@ html.light .n1-plate, html.light .lp-plate, html.light .lp-cta { --lp-ink-cyan: 
 .lp-pillar dt { font-weight: 600; color: var(--color-text-primary); }
 .lp-pillar dd { margin: 0 0 var(--lp-s2); color: var(--color-text-muted); }
 .lp-pillar__tag { align-self: flex-start; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; font: 500 13px/1.3 var(--font-interface); color: var(--accent); }
-/* Módulos complementares (M09–M11): nomes dos conceitos do repositório; descrições escritas por Claude, a revisar pelo Marcelo. */
+/* Módulos complementares (M09–M11): nomes dos conceitos do repositório; descrições aprovadas pelo Marcelo. */
 .lp-group-title { margin: 0 0 var(--lp-s4); font: 600 13px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
 .lp-complements { margin-top: var(--lp-s7); }
 .lp-complements__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--lp-rule-strong); border-left: 1px solid var(--lp-rule); }
@@ -391,7 +391,9 @@ html.light .n1-plate, html.light .lp-plate, html.light .lp-cta { --lp-ink-cyan: 
 .lp-footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--lp-s2); font-size: 14px; color: var(--color-text-muted); text-decoration: none; }
 .lp-footer nav a:hover { color: var(--color-text-primary); text-decoration: underline; }
 .lp-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--lp-s3); margin-top: var(--lp-s7); padding-top: var(--lp-s5); border-top: 1px solid var(--lp-rule); font-size: 14px; color: var(--color-text-muted); }
-.lp-footer__legal span + span::before { content: '·'; margin-right: var(--lp-s2); }
+.lp-footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--lp-s2); margin: 0; padding: 0; list-style: none; }
+.lp-footer__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--lp-s2); color: var(--color-text-muted); text-decoration: underline; text-decoration-color: var(--lp-rule-strong); text-underline-offset: 4px; }
+.lp-footer__links a:hover { color: var(--color-text-primary); text-decoration-color: currentColor; }
 
 /* ── Diálogo de acesso ──────────────────────────────────── */
 .lp-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--lp-rule); border-radius: var(--radius-modal, 20px); background: var(--color-surface); color: var(--color-text-primary); box-shadow: 0 40px 80px -30px rgba(4, 8, 24, .55); margin: auto; overflow: auto; }
@@ -424,3 +426,22 @@ html.light .n1-plate, html.light .lp-plate, html.light .lp-cta { --lp-ink-cyan: 
 @media (prefers-reduced-motion: reduce) {
   .lp *, .lp *::before, .lp *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ── Páginas legais (privacidade.html, termos.html) ───────
+   Mesma identidade da landing; leitura longa em coluna de ~70ch. */
+.lp-legal { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+.lp-legal__doc { max-width: 72ch; }
+.lp-legal__back { display: inline-flex; align-items: center; gap: var(--lp-s2); min-height: 44px; margin-bottom: var(--lp-s5); font-size: 15px; color: var(--color-text-muted); text-decoration: none; }
+.lp-legal__back:hover { color: var(--color-text-primary); text-decoration: underline; }
+.lp-legal__back .lp-icon { transform: scaleX(-1); }
+.lp-legal h1 { margin: 0 0 var(--lp-s4); font: 700 clamp(32px, 4vw, 52px)/1.06 var(--font-display); letter-spacing: -.035em; color: var(--color-text-primary); }
+.lp-legal__meta { margin: 0 0 var(--lp-s6); font: 500 13px/1.4 var(--font-mono); letter-spacing: .04em; color: var(--color-text-muted); }
+.lp-legal__draft { margin: 0 0 var(--lp-s7); padding: var(--lp-s4) var(--lp-s5); border: 1px solid color-mix(in srgb, var(--lp-ink-gold) 60%, transparent); border-radius: var(--radius-control, 12px); background: color-mix(in srgb, var(--lp-ink-gold) 8%, transparent); font-size: 15px; line-height: 1.6; color: var(--color-text-primary); }
+.lp-legal__draft strong { color: var(--color-text-primary); }
+.lp-legal h2 { margin: var(--lp-s7) 0 var(--lp-s3); padding-top: var(--lp-s5); border-top: 1px solid var(--lp-rule); font: 700 clamp(22px, 2vw, 26px)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--color-text-primary); }
+.lp-legal p, .lp-legal li { font-size: 16px; line-height: 1.7; color: var(--color-text-secondary, var(--color-text-primary)); }
+.lp-legal p { margin: 0 0 var(--lp-s4); }
+.lp-legal ul { margin: 0 0 var(--lp-s4); padding-left: 1.25em; }
+.lp-legal li + li { margin-top: var(--lp-s2); }
+.lp-legal code { font: 500 .9em var(--font-mono); }
+.lp-legal mark { padding: 0 .3em; border-radius: var(--radius-pill, 999px); background: color-mix(in srgb, var(--lp-ink-gold) 18%, transparent); color: var(--color-text-primary); }

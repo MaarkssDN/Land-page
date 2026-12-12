@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso · Birth Hub 360°</title>
+  <meta name="description" content="Termos de Uso do Birth Hub 360°. Rascunho para revisão." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Tema antes da pintura: escolha salva, senão preferência do sistema. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bh360-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var r = document.documentElement;
+      r.classList.remove('light', 'dark'); r.classList.add(t); r.dataset.theme = t; r.style.colorScheme = t;
+    })();
+  </script>
+  <link rel="icon" href="logos/birthhub360-icone.svg" type="image/svg+xml" />
+  <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="tokens/birthhub360.css" />
+  <link rel="stylesheet" href="n1-neon.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body class="lp">
+  <svg class="lp-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  </svg>
+
+  <a class="lp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="lp-header">
+    <div class="lp-wrap lp-header__bar">
+      <a class="lp-brand" href="BirthHub360_Landing.html" aria-label="Birth Hub 360°, página inicial">
+        <img src="logos/birthhub360-icone.svg" alt="" width="40" height="40" />
+        <span class="lp-brand__name"><strong>Birth Hub 360°</strong><span>Command Center</span></span>
+      </a>
+      <div class="lp-header__actions">
+        <button class="lp-icon-btn lp-theme" id="lp-theme" type="button" aria-label="Ativar tema escuro">
+          <svg class="lp-icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="lp-icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="lp-legal">
+    <div class="lp-wrap">
+      <article class="lp-legal__doc" aria-labelledby="doc-title">
+        <a class="lp-legal__back" href="BirthHub360_Landing.html"><svg class="lp-icon" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar à página inicial</a>
+        <h1 id="doc-title">Termos de Uso</h1>
+        <p class="lp-legal__meta">Versão preliminar · 12/12/2026</p>
+        <p class="lp-legal__draft" role="note"><strong>Rascunho para revisão.</strong> Este texto ainda não foi aprovado e não deve ser publicado como versão final. Os trechos marcados como <mark>[a definir]</mark> dependem de informações do responsável pelo Birth Hub 360° e de revisão jurídica.</p>
+
+        <h2>1. Aceite</h2>
+        <p>Estes Termos de Uso regem o acesso ao site e à plataforma Birth Hub 360°, oferecida por <mark>[a definir]</mark> (razão social e CNPJ). Ao usar o serviço, você declara ter lido e concordado com estes termos e com a <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+        <h2>2. O serviço</h2>
+        <p>O Birth Hub 360° é uma plataforma de operação comercial que reúne CRM, dados, inteligência artificial e automação. Os módulos disponíveis para cada organização dependem do plano contratado: <mark>[a definir]</mark>.</p>
+
+        <h2>3. Contas e acesso</h2>
+        <ul>
+          <li>O acesso é feito por usuários cadastrados pela organização cliente, que define permissões e perfis.</li>
+          <li>Cada usuário é responsável por manter suas credenciais em sigilo e por avisar a organização em caso de uso indevido.</li>
+        </ul>
+
+        <h2>4. Uso aceitável</h2>
+        <p>Não é permitido usar o serviço para:</p>
+        <ul>
+          <li>violar leis, incluindo a LGPD e normas de comunicação comercial;</li>
+          <li>enviar mensagens não solicitadas em massa ou desrespeitar pedidos de descadastramento;</li>
+          <li>tentar acessar dados de outras organizações ou contornar controles de segurança;</li>
+          <li>inserir conteúdo ilícito, ofensivo ou que infrinja direitos de terceiros.</li>
+        </ul>
+
+        <h2>5. Dados da organização cliente</h2>
+        <p>A organização cliente permanece responsável pelos dados que insere na plataforma e pela base legal para tratá-los. O Birth Hub 360° atua como operador desses dados, nos limites do contrato: <mark>[a definir]</mark>.</p>
+
+        <h2>6. Inteligência artificial</h2>
+        <p>Sugestões, resumos e próximos passos gerados por inteligência artificial são apoio à decisão. Eles podem conter erros e devem ser revisados por uma pessoa antes de qualquer ação com clientes.</p>
+
+        <h2>7. Propriedade intelectual</h2>
+        <p>Marca, software, layout e conteúdo do Birth Hub 360° pertencem a <mark>[a definir]</mark>. O uso do serviço não transfere nenhum desses direitos.</p>
+
+        <h2>8. Disponibilidade e responsabilidade</h2>
+        <p>Níveis de disponibilidade, suporte e limites de responsabilidade: <mark>[a definir]</mark>, conforme contrato.</p>
+
+        <h2>9. Encerramento</h2>
+        <p>Condições de cancelamento, exportação dos dados e prazo de exclusão após o encerramento: <mark>[a definir]</mark>.</p>
+
+        <h2>10. Lei aplicável e foro</h2>
+        <p>Estes termos seguem a legislação brasileira. Foro: <mark>[a definir]</mark>.</p>
+
+        <h2>11. Contato</h2>
+        <p>Dúvidas sobre estes termos: <mark>[a definir]</mark>.</p>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <div class="lp-footer__legal">
+        <p>© 2026 Birth Hub 360°. Todos os direitos reservados.</p>
+        <ul class="lp-footer__links"><li><a href="privacidade.html">Privacidade &amp; LGPD</a></li><li><a href="termos.html" aria-current="page">Termos de Uso</a></li></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

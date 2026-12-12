@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacidade e LGPD · Birth Hub 360°</title>
+  <meta name="description" content="Como o Birth Hub 360° trata dados pessoais, nos termos da LGPD. Rascunho para revisão." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Tema antes da pintura: escolha salva, senão preferência do sistema. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('bh360-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var r = document.documentElement;
+      r.classList.remove('light', 'dark'); r.classList.add(t); r.dataset.theme = t; r.style.colorScheme = t;
+    })();
+  </script>
+  <link rel="icon" href="logos/birthhub360-icone.svg" type="image/svg+xml" />
+  <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="tokens/birthhub360.css" />
+  <link rel="stylesheet" href="n1-neon.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body class="lp">
+  <svg class="lp-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  </svg>
+
+  <a class="lp-skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="lp-header">
+    <div class="lp-wrap lp-header__bar">
+      <a class="lp-brand" href="BirthHub360_Landing.html" aria-label="Birth Hub 360°, página inicial">
+        <img src="logos/birthhub360-icone.svg" alt="" width="40" height="40" />
+        <span class="lp-brand__name"><strong>Birth Hub 360°</strong><span>Command Center</span></span>
+      </a>
+      <div class="lp-header__actions">
+        <button class="lp-icon-btn lp-theme" id="lp-theme" type="button" aria-label="Ativar tema escuro">
+          <svg class="lp-icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="lp-icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="lp-legal">
+    <div class="lp-wrap">
+      <article class="lp-legal__doc" aria-labelledby="doc-title">
+        <a class="lp-legal__back" href="BirthHub360_Landing.html"><svg class="lp-icon" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar à página inicial</a>
+        <h1 id="doc-title">Privacidade e LGPD</h1>
+        <p class="lp-legal__meta">Versão preliminar · 12/12/2026</p>
+        <p class="lp-legal__draft" role="note"><strong>Rascunho para revisão.</strong> Este texto ainda não foi aprovado e não deve ser publicado como versão final. Os trechos marcados como <mark>[a definir]</mark> dependem de informações do responsável pelo Birth Hub 360° e de revisão jurídica.</p>
+
+        <h2>1. Quem somos</h2>
+        <p>Esta política explica como o Birth Hub 360° trata dados pessoais, nos termos da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, LGPD).</p>
+        <ul>
+          <li>Controlador: <mark>[a definir]</mark> (razão social, CNPJ e endereço).</li>
+          <li>Encarregado pelo tratamento de dados (DPO): <mark>[a definir]</mark> (nome e canal de contato).</li>
+        </ul>
+
+        <h2>2. Esta página de apresentação</h2>
+        <p>A página de apresentação do Birth Hub 360° foi construída para coletar o mínimo possível:</p>
+        <ul>
+          <li>Não usa cookies, ferramentas de análise de navegação nem anúncios.</li>
+          <li>Fontes, ícones e estilos são servidos pelo próprio site, sem chamadas a serviços de terceiros.</li>
+          <li>A preferência de tema claro ou escuro fica salva apenas no seu navegador, na chave <code>bh360-theme</code> do armazenamento local, e não é enviada a nenhum servidor. Você pode apagá-la limpando os dados do site no navegador.</li>
+          <li>O formulário “Acessar Plataforma” desta página é uma demonstração: o e-mail e a senha digitados não são enviados nem armazenados.</li>
+        </ul>
+
+        <h2>3. Dados tratados na plataforma</h2>
+        <p>Ao usar a plataforma, a organização cliente e seus usuários podem inserir dados pessoais de contatos comerciais. As categorias, finalidades e bases legais abaixo dependem da configuração contratada e precisam ser confirmadas:</p>
+        <ul>
+          <li>Dados de cadastro dos usuários (nome, e-mail corporativo, cargo): <mark>[a definir]</mark>.</li>
+          <li>Dados de contatos e empresas no CRM (nome, telefone, e-mail, histórico de interações): <mark>[a definir]</mark>.</li>
+          <li>Gravações e transcrições de ligações e reuniões, quando o recurso estiver ativo: <mark>[a definir]</mark>.</li>
+          <li>Bases legais aplicáveis a cada finalidade (art. 7º da LGPD): <mark>[a definir]</mark>.</li>
+        </ul>
+
+        <h2>4. Compartilhamento</h2>
+        <p>Dados pessoais só são compartilhados com operadores necessários à prestação do serviço, como hospedagem, envio de mensagens e integrações autorizadas pela organização cliente. Lista de operadores e países envolvidos: <mark>[a definir]</mark>.</p>
+
+        <h2>5. Retenção e exclusão</h2>
+        <p>Os dados são mantidos pelo tempo necessário à finalidade ou ao cumprimento de obrigação legal e, depois, excluídos ou anonimizados. Prazos por categoria: <mark>[a definir]</mark>.</p>
+
+        <h2>6. Seus direitos como titular</h2>
+        <p>Nos termos do art. 18 da LGPD, você pode solicitar:</p>
+        <ul>
+          <li>confirmação da existência de tratamento e acesso aos dados;</li>
+          <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade;</li>
+          <li>portabilidade dos dados;</li>
+          <li>eliminação dos dados tratados com base no consentimento e informação sobre a possibilidade de não consentir;</li>
+          <li>informação sobre com quem os dados foram compartilhados;</li>
+          <li>revogação do consentimento.</li>
+        </ul>
+        <p>Canal para solicitações: <mark>[a definir]</mark>. Prazo de resposta: <mark>[a definir]</mark>.</p>
+
+        <h2>7. Segurança</h2>
+        <p>Adotamos medidas técnicas e administrativas para proteger os dados contra acessos não autorizados e situações acidentais ou ilícitas. Descrição das medidas que podem ser divulgadas: <mark>[a definir]</mark>.</p>
+
+        <h2>8. Alterações</h2>
+        <p>Esta política pode ser atualizada. A data da versão vigente aparece no topo desta página.</p>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <div class="lp-footer__legal">
+        <p>© 2026 Birth Hub 360°. Todos os direitos reservados.</p>
+        <ul class="lp-footer__links"><li><a href="privacidade.html" aria-current="page">Privacidade &amp; LGPD</a></li><li><a href="termos.html">Termos de Uso</a></li></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>
