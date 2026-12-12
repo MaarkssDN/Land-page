@@ -36,6 +36,13 @@
 - Safari e Firefox (só Chromium).
 
 ## Decisões que ficam com o Marcelo
-1. "Conhecer os 11 módulos" leva a uma seção com 8 capacidades. Qual é o número real?
+1. ~~"Conhecer os 11 módulos" leva a uma seção com 8 capacidades.~~ Resolvido: o Marcelo confirmou 11 e pediu para adicionar os 3 que faltavam (ver abaixo).
 2. "Privacidade & LGPD" e "Termos de Uso" no rodapé seguem sem link (pré-existente; não há páginas no repositório).
 3. Publicar: nada foi enviado ao GitHub. Push, merge e deploy esperam o sim dele.
+
+## Complemento: os 11 módulos
+- O Marcelo confirmou que o produto tem 11 módulos e pediu para adicioná-los.
+- Fonte: `PRODUCT.md` ("onze módulos organizados em oito pilares e três complementares") e os conceitos do próprio repositório (`concept-n1`, `concept-b2`, `mission-06/n1-final`), que listam M09 Admin & Operations, M10 Mobile & Field Sales e M11 Social Selling.
+- A seção `#pilares` agora se chama "Os 11 módulos do Birth Hub 360º", com dois grupos: "8 pilares operacionais" (inalterados) e "3 módulos complementares" (código e nome, no mesmo estilo de linha fina).
+- Os conceitos não trazem descrição desses 3 módulos, então nenhuma foi inventada. Se ele quiser descrições como as dos pilares, o texto precisa vir dele.
+- Testes depois da mudança: reflow 320px com e sem espaçamento de texto (0 vazamento), overflow 0 em 1440/768/390 nos dois temas, 0 falhas de contraste, 26 focáveis com anel ≥3:1, regressão funcional sem erros, detector 22. Capturas `mod-*.png`.
