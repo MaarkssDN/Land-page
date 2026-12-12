@@ -268,12 +268,15 @@ html.light .n1-plate, html.light .lp-plate, html.light .lp-cta { --lp-ink-cyan: 
 .lp-pillar dt { font-weight: 600; color: var(--color-text-primary); }
 .lp-pillar dd { margin: 0 0 var(--lp-s2); color: var(--color-text-muted); }
 .lp-pillar__tag { align-self: flex-start; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; font: 500 13px/1.3 var(--font-interface); color: var(--accent); }
-/* Módulos complementares (M09–M11): só código e nome, como estão nos conceitos do repositório; sem descrição inventada. */
+/* Módulos complementares (M09–M11): nomes dos conceitos do repositório; descrições escritas por Claude, a revisar pelo Marcelo. */
 .lp-group-title { margin: 0 0 var(--lp-s4); font: 600 13px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
 .lp-complements { margin-top: var(--lp-s7); }
 .lp-complements__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--lp-rule-strong); border-left: 1px solid var(--lp-rule); }
-.lp-complements__list li { display: flex; align-items: baseline; gap: var(--lp-s4); padding: var(--lp-s5); border-right: 1px solid var(--lp-rule); border-bottom: 1px solid var(--lp-rule); font: 700 18px/1.25 var(--font-display); letter-spacing: -.01em; color: var(--color-text-primary); }
-.lp-complements__list li span:first-child { flex: none; font: 500 13px/1 var(--font-mono); letter-spacing: .05em; color: var(--accent, var(--lp-ink-iris)); }
+.lp-complements__list li { display: flex; flex-direction: column; gap: var(--lp-s3); padding: var(--lp-s5); border-right: 1px solid var(--lp-rule); border-bottom: 1px solid var(--lp-rule); transition: background-color .25s var(--lp-ease); }
+.lp-complements__list li:hover { background: var(--lp-tint); }
+.lp-complements__name { display: flex; align-items: baseline; gap: var(--lp-s4); font: 700 18px/1.25 var(--font-display); letter-spacing: -.01em; color: var(--color-text-primary); }
+.lp-complements__list p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-text-muted); }
+.lp-complements__name span:first-child { flex: none; font: 500 13px/1 var(--font-mono); letter-spacing: .05em; color: var(--accent, var(--lp-ink-iris)); }
 
 /* Fluxo: linha do tempo em sequência. */
 .lp-flow { counter-reset: none; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }

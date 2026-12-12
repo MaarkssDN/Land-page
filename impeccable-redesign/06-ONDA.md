@@ -46,3 +46,8 @@
 - A seção `#pilares` agora se chama "Os 11 módulos do Birth Hub 360º", com dois grupos: "8 pilares operacionais" (inalterados) e "3 módulos complementares" (código e nome, no mesmo estilo de linha fina).
 - Os conceitos não trazem descrição desses 3 módulos, então nenhuma foi inventada. Se ele quiser descrições como as dos pilares, o texto precisa vir dele.
 - Testes depois da mudança: reflow 320px com e sem espaçamento de texto (0 vazamento), overflow 0 em 1440/768/390 nos dois temas, 0 falhas de contraste, 26 focáveis com anel ≥3:1, regressão funcional sem erros, detector 22. Capturas `mod-*.png`.
+- Depois, o Marcelo pediu para criar o texto dos 3 complementares. As descrições abaixo foram escritas por Claude, no tom e no tamanho dos pilares, sem número nem integração que o repositório não sustente, e pedem revisão dele:
+  - M09 Admin & Operations: "Gestão de usuários, permissões e configurações da operação comercial, com governança centralizada da plataforma."
+  - M10 Mobile & Field Sales: "Operação comercial no celular para registrar visitas, atividades e avanços de oportunidade direto do campo."
+  - M11 Social Selling: "Prospecção e relacionamento em redes profissionais, conectados ao histórico comercial de cada conta."
+  - Testes repetidos depois do texto: mesmos resultados (reflow e overflow 0, contraste 0 falhas, foco ok, sem erros, detector 22). Capturas `modtxt-*.png`.
