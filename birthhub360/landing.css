@@ -1,7 +1,27 @@
 /* Birth Hub 360° · Landing (redesenho Impeccable, dez/2026)
    Mundo: Neon Editorial Cinematic (DESIGN.md). Cor e tipo vêm de tokens/birthhub360.css;
-   este arquivo só define papéis da landing, composição e estados.
-   Ordem: papéis → base → shell → hero → seções → CTA/rodapé → diálogo → movimento. */
+   este arquivo só define papéis da landing, composição e estados. A demonstração do hero
+   (.n1-*) vem de n1-neon.css e não é editada aqui; só ajustada no escopo da landing.
+
+   Inventário de componentes (classe → uso):
+     Fundação  .lp-wrap · .lp-icon (sprite SVG) · .lp-skip · .lp-visually-hidden · [data-ink] (acento por papel)
+     Ação      .lp-btn (--primary · --quiet · --sm) · .lp-icon-btn (tema e menu)
+     Shell     .lp-header · .lp-brand · .lp-nav (+ .is-open abaixo de 1400px) · .lp-menu-btn · .lp-theme
+     Hero      .lp-hero · .lp-lede · .lp-specs (ficha técnica em fios) · .lp-plate (placa escura)
+     Seções    .lp-section (+ __head · __label · __body--indent · --tint) e os padrões de conteúdo:
+               .lp-rows · .lp-stack · .lp-pillars/.lp-pillar · .lp-flow · .lp-split · .lp-checks ·
+               .lp-rules · .lp-readouts · .lp-principles · .lp-table · .lp-roles
+     Fecho     .lp-cta · .lp-trust · .lp-footer
+     Diálogo   .lp-dialog (<dialog> nativo) · .lp-field · .lp-dialog__status
+
+   Ordem: fontes → papéis → base → botões → cabeçalho → hero/placa → seções → CTA/rodapé → diálogo → movimento. */
+
+/* ── Fontes ─────────────────────────────────────────────── */
+/* IBM Plex Mono em woff2 com subconjunto latino (≈16 KB cada, contra ≈134 KB do TTF).
+   Mesma família e pesos de n1-neon.css; declaradas depois, estas vencem e os TTF não são baixados. */
+@font-face { font-family: 'IBM Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 
 /* ── Papéis ─────────────────────────────────────────────── */
 :root {
@@ -47,6 +67,7 @@ html.light {
   --lp-on-action: #FFFFFF;
 }
 
+
 /* ── Base ───────────────────────────────────────────────── */
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -58,7 +79,10 @@ body.lp {
   font: 400 16px/1.6 var(--font-interface);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 }
+/* O token de texto secundário do tema claro fica em 4.4:1 sobre o fundo; na landing ele sobe para AA. */
+html.light body.lp { --color-text-secondary: #475569; }
 .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
 .lp img, .lp svg { display: block; max-width: 100%; }
 .lp h1, .lp h2, .lp h3, .lp h4 { text-wrap: balance; }
@@ -87,8 +111,9 @@ html { scrollbar-color: var(--lp-rule-strong) transparent; }
 .lp-btn--quiet { min-height: 44px; padding: 0 var(--lp-s1); border-radius: 0; color: var(--color-text-primary); border-bottom-color: var(--lp-rule-strong); font-size: 15px; }
 .lp-btn--quiet:hover { border-bottom-color: var(--lp-action); }
 .lp-btn--sm { min-height: 44px; padding: 0 var(--lp-s4); font-size: 14px; }
-.lp-btn .lp-icon { transition: transform .2s var(--lp-ease); }
+.lp-btn .lp-icon { transition: transform .25s var(--lp-ease); }
 .lp-btn:hover .lp-icon { transform: translateX(2px); }
+.lp-btn--primary:hover .lp-icon { transform: translateX(3px); }
 .lp-icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   border: 1px solid var(--lp-rule); background: transparent; color: var(--color-text-primary); cursor: pointer;
@@ -114,13 +139,24 @@ html { scrollbar-color: var(--lp-rule-strong) transparent; }
 .lp-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border-radius: 8px; white-space: nowrap; font: 500 14px/1 var(--font-interface); color: var(--color-text-muted); text-decoration: none; transition: color .2s var(--lp-ease), background-color .2s var(--lp-ease); }
 .lp-nav a:hover { color: var(--color-text-primary); background: var(--lp-tint); }
 .lp-header__actions { display: flex; align-items: center; gap: var(--lp-s2); }
-.lp-header__cta { display: none; }
+.lp-header__cta { display: none; white-space: nowrap; }
 @media (min-width: 1400px) { .lp-nav { display: block; } }
 @media (min-width: 720px) { .lp-header__cta { display: inline-flex; } }
 
 /* Tema: ícone certo para o estado. */
 .lp-theme .i-moon { display: block; } .lp-theme .i-sun { display: none; }
 html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { display: block; }
+
+/* Menu de seções abaixo de 1400px: painel sob o cabeçalho. */
+.lp-menu-btn .i-close { display: none; }
+.lp-menu-btn[aria-expanded="true"] .i-open { display: none; }
+.lp-menu-btn[aria-expanded="true"] .i-close { display: block; }
+@media (max-width: 1399px) {
+  .lp-nav.is-open { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y: auto; padding: var(--lp-s3) var(--lp-gutter) var(--lp-s5); background: var(--color-background); border-bottom: 1px solid var(--lp-rule-strong); box-shadow: 0 24px 40px -28px rgba(4, 8, 24, .45); }
+  .lp-nav.is-open ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 var(--lp-s4); }
+  .lp-nav.is-open a { display: flex; min-height: 48px; padding: 0 var(--lp-s2); border-bottom: 1px solid var(--lp-rule); border-radius: 0; font-size: 16px; color: var(--color-text-primary); }
+}
+@media (min-width: 1400px) { .lp-menu-btn { display: none; } }
 
 /* ── Hero ───────────────────────────────────────────────── */
 .lp-hero { position: relative; overflow: hidden; padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--lp-rule); }
@@ -137,6 +173,9 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 .lp-hero .n1-orbit .o-spin { animation: none; }
 .lp-hero .n1-stage.playing .n1-orbit .o-spin { animation: n1-orbit-spin 1.15s var(--lp-ease) .08s both; }
 .lp-hero .n1-orbit { opacity: .7; }
+
+/* No celular a órbita decorativa passa por cima das etiquetas do título. */
+@media (max-width: 719px) { .lp-hero .n1-orbit { display: none; } }
 
 /* Pipeline: rótulos quebram em vez de colidir. */
 .lp-hero .n1-plate .track li { white-space: normal; padding-right: var(--lp-s2); overflow-wrap: anywhere; line-height: 1.3; }
@@ -163,6 +202,16 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 [data-ink="pink"] { --accent: var(--lp-ink-pink); }
 [data-ink="ok"] { --accent: var(--lp-ink-ok); }
 [data-ink="danger"] { --accent: var(--lp-ink-danger); }
+
+/* ── Placa escura (demonstração N1 e placas das seções) ─── */
+/* Placas escuras: tintas neon em qualquer tema (o tema claro escurece as tintas de título, que somem no fundo da placa). */
+html.light .n1-plate, html.light .lp-plate { --color-heading-cyan: #00D4FF; --color-heading-iris: #A99EFF; --color-heading-gold: #FFC107; --color-heading-pink: #FF5DB1; --color-text-muted: #A6B1D8; }
+/* Títulos da demonstração viraram texto (a hierarquia de títulos da página fica limpa); mesmo visual de antes. */
+.n1-plate .opp .opp-title { font: 700 24px/1.2 var(--font-display); letter-spacing: -.03em; margin: 4px 0; color: var(--color-heading-cyan); }
+.n1-plate .ia .ia-title { margin: 0; font: 600 16px/1.25 var(--font-display); color: #C7BEFF; display: inline-flex; align-items: center; gap: 8px; }
+.n1-plate .ia .ia-title::before { content: ''; width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: var(--color-heading-iris); flex: none; }
+.n1-plate .ia .ia-title span { font: 500 12px/1 var(--font-mono); color: #F2F5FF; background: rgba(139, 125, 255, .22); padding: 4px 8px; border-radius: 999px; margin-left: 4px; }
+@media (max-width: 640px) { .n1-plate .opp .opp-title { font-size: 21px; } }
 
 /* ── Seções: rótulo na margem, título ao lado ───────────── */
 .lp-section { padding-block: clamp(72px, 9vw, 128px); border-bottom: 1px solid var(--lp-rule); }
@@ -323,8 +372,7 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 .lp-footer__legal span + span::before { content: '·'; margin-right: var(--lp-s2); }
 
 /* ── Diálogo de acesso ──────────────────────────────────── */
-.lp-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--lp-rule); border-radius: var(--radius-modal, 20px); background: var(--color-surface); color: var(--color-text-primary); box-shadow: 0 40px 80px -30px rgba(4, 8, 24, .55); }
-.lp-dialog[hidden] { display: none; }
+.lp-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--lp-rule); border-radius: var(--radius-modal, 20px); background: var(--color-surface); color: var(--color-text-primary); box-shadow: 0 40px 80px -30px rgba(4, 8, 24, .55); margin: auto; overflow: auto; }
 .lp-dialog__inner { position: relative; padding: var(--lp-s6); }
 .lp-dialog__close { position: absolute; top: var(--lp-s3); right: var(--lp-s3); }
 .lp-dialog__head { display: flex; align-items: center; gap: var(--lp-s3); margin-bottom: var(--lp-s5); padding-right: var(--lp-s7); }
@@ -338,40 +386,16 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 .lp-field input:focus-visible { outline: none; border-color: var(--lp-ink-cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-ink-cyan) 25%, transparent); }
 .lp-dialog form .lp-btn { width: 100%; margin-top: var(--lp-s2); }
 .lp-dialog__foot { margin-top: var(--lp-s5); padding-top: var(--lp-s4); border-top: 1px solid var(--lp-rule); font-size: 13px; color: var(--color-text-muted); text-align: center; }
-.lp-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: var(--lp-s4); background: rgba(8, 10, 20, .62); }
-.lp-modal[hidden] { display: none; }
-.lp-modal .lp-dialog { position: relative; overflow: auto; }
+.lp-dialog::backdrop { background: rgba(8, 10, 20, .62); }
+@supports (backdrop-filter: blur(1px)) { .lp-dialog::backdrop { backdrop-filter: blur(3px); } }
+.lp-field input:user-invalid { border-color: var(--lp-ink-danger); }
+.lp-dialog__status { min-height: 0; margin: 0 0 var(--lp-s3); font-size: 14px; line-height: 1.5; color: var(--color-text-primary); }
+.lp-dialog__status:empty { display: none; }
+.lp-dialog__status.is-info { padding: var(--lp-s3) var(--lp-s4); border: 1px solid color-mix(in srgb, var(--lp-ink-cyan) 45%, transparent); border-radius: var(--radius-control, 10px); background: color-mix(in srgb, var(--lp-ink-cyan) 8%, transparent); }
 
-/* Placas escuras: tintas neon em qualquer tema (o tema claro escurece as tintas de título, que somem no fundo da placa). */
-html.light .n1-plate, html.light .lp-plate { --color-heading-cyan: #00D4FF; --color-heading-iris: #A99EFF; --color-heading-gold: #FFC107; --color-heading-pink: #FF5DB1; --color-text-muted: #A6B1D8; }
-/* Títulos da demonstração viraram texto (a hierarquia de títulos da página fica limpa); mesmo visual de antes. */
-.n1-plate .opp .opp-title { font: 700 24px/1.2 var(--font-display); letter-spacing: -.03em; margin: 4px 0; color: var(--color-heading-cyan); }
-.n1-plate .ia .ia-title { margin: 0; font: 600 16px/1.25 var(--font-display); color: #C7BEFF; display: inline-flex; align-items: center; gap: 8px; }
-.n1-plate .ia .ia-title::before { content: ''; width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: var(--color-heading-iris); flex: none; }
-.n1-plate .ia .ia-title span { font: 500 12px/1 var(--font-mono); color: #F2F5FF; background: rgba(139, 125, 255, .22); padding: 4px 8px; border-radius: 999px; margin-left: 4px; }
-@media (max-width: 640px) { .n1-plate .opp .opp-title { font-size: 21px; } }
-.lp-header__cta { white-space: nowrap; }
-/* O token de texto secundário do tema claro fica em 4.4:1 sobre o fundo; na landing ele sobe para AA. */
-html.light body.lp { --color-text-secondary: #475569; }
-
-/* No celular a órbita decorativa passa por cima das etiquetas do título. */
-@media (max-width: 719px) { .lp-hero .n1-orbit { display: none; } }
-
-/* ── Onda 03 · adapt: menu de seções abaixo de 1400px ─────────────────── */
-.lp-menu-btn .i-close { display: none; }
-.lp-menu-btn[aria-expanded="true"] .i-open { display: none; }
-.lp-menu-btn[aria-expanded="true"] .i-close { display: block; }
-@media (max-width: 1399px) {
-  .lp-nav.is-open { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y: auto; padding: var(--lp-s3) var(--lp-gutter) var(--lp-s5); background: var(--color-background); border-bottom: 1px solid var(--lp-rule-strong); box-shadow: 0 24px 40px -28px rgba(4, 8, 24, .45); }
-  .lp-nav.is-open ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 var(--lp-s4); }
-  .lp-nav.is-open a { display: flex; min-height: 48px; padding: 0 var(--lp-s2); border-bottom: 1px solid var(--lp-rule); border-radius: 0; font-size: 16px; color: var(--color-text-primary); }
-}
-@media (min-width: 1400px) { .lp-menu-btn { display: none; } }
-
-/* ── Onda 03 · delight: respostas pequenas, sempre com movimento reduzido respeitado ── */
-.lp-btn .lp-icon { transition: transform .25s var(--lp-ease); }
+/* ── Movimento ──────────────────────────────────────────── */
+/* Única sequência autoral: o replay do hero (landing.js). O resto são respostas curtas. */
 @media (prefers-reduced-motion: no-preference) {
-  .lp-btn--primary:hover .lp-icon { transform: translateX(3px); }
   .lp-theme .lp-icon { transition: transform .4s var(--lp-ease), opacity .2s; }
   .lp-theme:active .lp-icon { transform: rotate(-30deg) scale(.9); }
 }

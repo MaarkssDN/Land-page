@@ -400,23 +400,22 @@
     </div>
   </footer>
 
-  <div id="login-modal" class="lp-modal" hidden>
-    <div class="lp-dialog">
+  <dialog id="login-modal" class="lp-dialog" aria-labelledby="login-title" aria-describedby="login-desc">
       <div class="lp-dialog__inner">
         <button class="lp-icon-btn lp-dialog__close" type="button" onclick="closeLoginModal()" aria-label="Fechar"><svg class="lp-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         <div class="lp-dialog__head">
           <span class="lp-icon-wrap"><svg class="lp-icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
-          <div><h2 id="login-title">Acessar Plataforma</h2><p>Birth Hub 360° Command Center</p></div>
+          <div><h2 id="login-title">Acessar Plataforma</h2><p id="login-desc">Birth Hub 360° Command Center</p></div>
         </div>
-        <form onsubmit="handleLoginSubmit(event)">
+        <form id="login-form" onsubmit="handleLoginSubmit(event)">
           <div class="lp-field"><label for="login-email">E-mail Corporativo</label><input id="login-email" type="email" required autocomplete="email" placeholder="seu.nome@empresa.com.br" /></div>
           <div class="lp-field"><label for="login-password">Senha de Acesso</label><input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••••••" /></div>
+          <p class="lp-dialog__status" id="login-status" role="status" aria-live="polite"></p>
           <button class="lp-btn lp-btn--primary" type="submit">Entrar no Hub <svg class="lp-icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </form>
         <p class="lp-dialog__foot">Protegido por Criptografia AES-256 e RLS Multi-Tenant.</p>
       </div>
-    </div>
-  </div>
+  </dialog>
 
   <script src="landing.js"></script>
 </body>

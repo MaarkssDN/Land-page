@@ -42,19 +42,42 @@ function replayN1Hero() {
   setTimeout(function () { stage.classList.remove('playing'); }, 1900);
 }
 
+/* Acesso simulado: diálogo nativo (foco preso, Esc e foco devolvido ao botão que abriu). */
+var lpLoginOpener = null;
 function openLoginModal() {
-  document.getElementById('login-modal').hidden = false;
+  var d = document.getElementById('login-modal');
+  lpLoginOpener = document.activeElement;
+  var status = document.getElementById('login-status');
+  if (status) { status.textContent = ''; status.className = 'lp-dialog__status'; }
+  if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); }
+  else { d.setAttribute('open', ''); }
+  var email = document.getElementById('login-email');
+  if (email) email.focus();
 }
 
 function closeLoginModal() {
-  document.getElementById('login-modal').hidden = true;
+  var d = document.getElementById('login-modal');
+  if (typeof d.close === 'function' && d.open) d.close();
+  else d.removeAttribute('open');
 }
 
 function handleLoginSubmit(e) {
   e.preventDefault();
-  alert('Autenticação simulada. No ambiente integrado, isso abre a aplicação autenticada.');
-  closeLoginModal();
+  var status = document.getElementById('login-status');
+  status.className = 'lp-dialog__status is-info';
+  status.textContent = 'Autenticação simulada. No ambiente integrado, isso abre a aplicação autenticada.';
 }
+
+(function () {
+  var d = document.getElementById('login-modal');
+  if (!d) return;
+  d.addEventListener('close', function () {
+    if (lpLoginOpener && typeof lpLoginOpener.focus === 'function') lpLoginOpener.focus();
+    lpLoginOpener = null;
+  });
+  /* Clique no fundo escuro fecha, como o Esc. */
+  d.addEventListener('click', function (e) { if (e.target === d) closeLoginModal(); });
+})();
 
 /* Menu de seções (abaixo de 1400px): abre e fecha pelo botão, Esc ou ao escolher uma seção. */
 (function () {
