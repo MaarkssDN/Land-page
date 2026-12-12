@@ -33,6 +33,13 @@ A landing oficial e a plataforma principal estão fora do escopo desta missão. 
 - Não substituir o logotipo oficial, adicionar fotografias humanas, inventar métricas, depoimentos ou integrações.
 - Respeitar `prefers-reduced-motion`, foco visível, áreas de toque e ausência de overflow horizontal.
 
+## Escopo atual (Missão Impeccable 10, dez/2026)
+
+- Por instrução direta do usuário (arquivo de missão "10-Land-page-Impeccable"), a landing completa `birthhub360/BirthHub360_Landing.html` entrou em escopo de redesenho. Isso substitui, só para esta missão, a restrição "não modificar a landing oficial" registrada acima para a Missão 03.
+- CTA real existente na landing: "Acessar Plataforma", que abre o login simulado. Mantido; "Agendar demonstração" segue como CTA dos estudos de Hero, não da landing.
+- Continuam valendo: não inventar métricas, depoimentos ou integrações; rotular UI de produto como simulação; preservar todas as funções existentes (modal de login simulado, replay do Hero, revelação das capacidades, âncoras de navegação).
+- Inferido do repositório, sem confirmação do usuário: as afirmações já presentes na landing (AES-256, RLS multi-tenant, nomes de integrações do ecossistema) são conteúdo do produto e ficam como estão; validar a veracidade delas é decisão humana.
+
 ## Brand Commitments
 
 Identidade neon oficial do Birth Hub 360°:
