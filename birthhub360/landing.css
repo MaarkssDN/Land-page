@@ -136,7 +136,7 @@ html { scrollbar-color: var(--lp-rule-strong) transparent; }
 .lp-brand__name span { font: 500 12px/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-muted); }
 .lp-nav { display: none; }
 .lp-nav ul { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
-.lp-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border-radius: 8px; white-space: nowrap; font: 500 14px/1 var(--font-interface); color: var(--color-text-muted); text-decoration: none; transition: color .2s var(--lp-ease), background-color .2s var(--lp-ease); }
+.lp-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border-radius: var(--radius-control, 12px); white-space: nowrap; font: 500 14px/1 var(--font-interface); color: var(--color-text-muted); text-decoration: none; transition: color .2s var(--lp-ease), background-color .2s var(--lp-ease); }
 .lp-nav a:hover { color: var(--color-text-primary); background: var(--lp-tint); }
 .lp-header__actions { display: flex; align-items: center; gap: var(--lp-s2); }
 .lp-header__cta { display: none; white-space: nowrap; }
@@ -195,17 +195,17 @@ html.dark .lp-theme .i-moon { display: none; } html.dark .lp-theme .i-sun { disp
 .lp-specs__item h3::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: currentColor; flex: none; }
 .lp-specs__item p { font-size: 15px; line-height: 1.6; color: var(--color-text-muted); }
 
-/* Acentos por papel. */
-[data-ink="cyan"] { --accent: var(--lp-ink-cyan); }
-[data-ink="iris"] { --accent: var(--lp-ink-iris); }
-[data-ink="gold"] { --accent: var(--lp-ink-gold); }
-[data-ink="pink"] { --accent: var(--lp-ink-pink); }
-[data-ink="ok"] { --accent: var(--lp-ink-ok); }
-[data-ink="danger"] { --accent: var(--lp-ink-danger); }
+/* Acentos por papel. Prefixo .lp para vencer o acento padrão dos componentes (ex.: .lp-rows li). */
+.lp [data-ink="cyan"] { --accent: var(--lp-ink-cyan); }
+.lp [data-ink="iris"] { --accent: var(--lp-ink-iris); }
+.lp [data-ink="gold"] { --accent: var(--lp-ink-gold); }
+.lp [data-ink="pink"] { --accent: var(--lp-ink-pink); }
+.lp [data-ink="ok"] { --accent: var(--lp-ink-ok); }
+.lp [data-ink="danger"] { --accent: var(--lp-ink-danger); }
 
 /* ── Placa escura (demonstração N1 e placas das seções) ─── */
 /* Placas escuras: tintas neon em qualquer tema (o tema claro escurece as tintas de título, que somem no fundo da placa). */
-html.light .n1-plate, html.light .lp-plate { --color-heading-cyan: #00D4FF; --color-heading-iris: #A99EFF; --color-heading-gold: #FFC107; --color-heading-pink: #FF5DB1; --color-text-muted: #A6B1D8; }
+html.light .n1-plate, html.light .lp-plate, html.light .lp-cta { --lp-ink-cyan: #00D4FF; --color-heading-cyan: #00D4FF; --color-heading-iris: #A99EFF; --color-heading-gold: #FFC107; --color-heading-pink: #FF5DB1; --color-text-muted: #A6B1D8; }
 /* Títulos da demonstração viraram texto (a hierarquia de títulos da página fica limpa); mesmo visual de antes. */
 .n1-plate .opp .opp-title { font: 700 24px/1.2 var(--font-display); letter-spacing: -.03em; margin: 4px 0; color: var(--color-heading-cyan); }
 .n1-plate .ia .ia-title { margin: 0; font: 600 16px/1.25 var(--font-display); color: #C7BEFF; display: inline-flex; align-items: center; gap: 8px; }
@@ -278,6 +278,8 @@ html.light .n1-plate, html.light .lp-plate { --color-heading-cyan: #00D4FF; --co
 /* Duas colunas com placa (IA, Cockpit). */
 .lp-split { display: grid; gap: clamp(40px, 5vw, 72px); align-items: start; }
 @media (min-width: 1024px) { .lp-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .lp-split--plate-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+/* A placa acompanha a leitura da coluna de texto em vez de ficar sozinha no topo. */
+@media (min-width: 1024px) and (min-height: 640px) { .lp-split > .lp-plate { position: sticky; top: 104px; } }
 .lp-split .lp-section__head { margin-bottom: var(--lp-s6); grid-template-columns: 1fr; grid-template-areas: "title" "intro" "label"; }
 .lp-checks { display: grid; gap: var(--lp-s5); margin: 0; padding: 0; list-style: none; }
 .lp-checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--lp-s3); color: var(--color-text-muted); }
