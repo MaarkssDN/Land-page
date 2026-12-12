@@ -356,3 +356,25 @@ html.light body.lp { --color-text-secondary: #475569; }
 
 /* No celular a órbita decorativa passa por cima das etiquetas do título. */
 @media (max-width: 719px) { .lp-hero .n1-orbit { display: none; } }
+
+/* ── Onda 03 · adapt: menu de seções abaixo de 1400px ─────────────────── */
+.lp-menu-btn .i-close { display: none; }
+.lp-menu-btn[aria-expanded="true"] .i-open { display: none; }
+.lp-menu-btn[aria-expanded="true"] .i-close { display: block; }
+@media (max-width: 1399px) {
+  .lp-nav.is-open { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y: auto; padding: var(--lp-s3) var(--lp-gutter) var(--lp-s5); background: var(--color-background); border-bottom: 1px solid var(--lp-rule-strong); box-shadow: 0 24px 40px -28px rgba(4, 8, 24, .45); }
+  .lp-nav.is-open ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 var(--lp-s4); }
+  .lp-nav.is-open a { display: flex; min-height: 48px; padding: 0 var(--lp-s2); border-bottom: 1px solid var(--lp-rule); border-radius: 0; font-size: 16px; color: var(--color-text-primary); }
+}
+@media (min-width: 1400px) { .lp-menu-btn { display: none; } }
+
+/* ── Onda 03 · delight: respostas pequenas, sempre com movimento reduzido respeitado ── */
+.lp-btn .lp-icon { transition: transform .25s var(--lp-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-btn--primary:hover .lp-icon { transform: translateX(3px); }
+  .lp-theme .lp-icon { transition: transform .4s var(--lp-ease), opacity .2s; }
+  .lp-theme:active .lp-icon { transform: rotate(-30deg) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

@@ -55,3 +55,35 @@ function handleLoginSubmit(e) {
   alert('Autenticação simulada. No ambiente integrado, isso abre a aplicação autenticada.');
   closeLoginModal();
 }
+
+/* Menu de seções (abaixo de 1400px): abre e fecha pelo botão, Esc ou ao escolher uma seção. */
+(function () {
+  'use strict';
+  var btn = document.getElementById('lp-menu-btn');
+  var nav = document.getElementById('lp-nav');
+  if (!btn || !nav) return;
+  function setOpen(open, returnFocus) {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fechar menu de seções' : 'Abrir menu de seções');
+    if (!open && returnFocus) btn.focus();
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false, true); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !e.target.closest('.lp-header')) setOpen(false); });
+  window.matchMedia('(min-width: 1400px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
+
+/* Momento de movimento da página: a sequência da demonstração roda uma vez quando aparece na tela.
+   Sem IntersectionObserver ou com movimento reduzido, a demonstração fica estática e o botão continua lá. */
+(function () {
+  'use strict';
+  var stage = document.getElementById('n1-hero-stage');
+  if (!stage || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); replayN1Hero(); }
+  }, { threshold: 0.45 });
+  io.observe(stage);
+})();
